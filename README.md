@@ -52,7 +52,7 @@ Open <http://localhost:4200/>. The app reloads automatically when you change a s
 
 ## Project structure
 
-```
+```text
 src/
 ├── app/
 │   ├── core/          # App-wide singletons: guards, interceptors, auth, enums, config
@@ -80,7 +80,7 @@ Inside each feature, code is grouped as `pages/`, `components/`, `services/`, an
 ### Where does new code go?
 
 - Used by **one role only** → inside that role's feature folder.
-- Used by **several roles** (for example the `Job` and `Application` models) → `shared/`.
+- Used by **several roles** (for example, the `Job` and `Application` models) → `shared/`.
 - App-wide infrastructure (guards, interceptors, auth) → `core/`. `core` must not import from `features`.
 
 ## Routing and access control
@@ -115,69 +115,4 @@ Do not commit passwords, tokens, or API keys.
 - **Standalone components** only. Import PrimeNG components in each component's `imports`.
 - **Signals** for state (the app runs without `zone.js`).
 - **Component files** use the new naming, such as `login/login.ts`, `login.html`, `login.css`.
-- **Path aliases** (if enabled in `tsconfig.json`): `@core/*`, `@shared/*`, `@features/*`,
-  `@layouts/*`, `@env/*`. Use relative imports inside the same feature.
-- **Styling:** Tailwind utility classes first, PrimeNG components for complex controls.
-  Tailwind classes are sorted automatically by Prettier.
-- **Formatting:** Prettier (`printWidth: 100`, single quotes) and `.editorconfig`
-  (2 spaces, LF line endings). Format on save is enabled in `.vscode/settings.json`.
-
-### Recommended VS Code extensions
-
-Open the project in VS Code and accept the recommended extensions (listed in
-`.vscode/extensions.json`): Angular Language Service, Prettier, ESLint, EditorConfig, and
-Tailwind CSS IntelliSense.
-
-## Working as a team
-
-1. **Never commit directly to `main`.** Create a branch for each task:
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feature/manager-jobs
-   ```
-2. Commit small and often, with clear messages:
-   `feat: add jobs list page`, `fix: role guard redirect`, `chore: update dependencies`.
-3. Push your branch and open a **Pull Request**. At least one teammate reviews it before merging.
-4. Pull the latest `main` before you start work each day.
-5. Split work by folder where possible (for example, one person per role area) to reduce
-   merge conflicts. Agree before editing shared files such as `app.routes.ts`, `core/`, and
-   `shared/`.
-
-### Branch naming
-
-| Prefix      | Use for                  | Example                    |
-| ----------- | ------------------------ | -------------------------- |
-| `feature/`  | New functionality        | `feature/employee-profile` |
-| `fix/`      | Bug fixes                | `fix/login-redirect`       |
-| `chore/`    | Tooling, config, cleanup | `chore/update-primeng`     |
-
-## Building
-
-```bash
-ng build
-```
-
-The production build is written to `dist/`.
-
-## Running unit tests
-
-```bash
-ng test
-```
-
-Tests use [Vitest](https://vitest.dev/). Name test files `*.spec.ts` and keep them next to the
-code they test.
-
-## Current status
-
-- Folder structure and all routes are in place.
-- Page components are placeholders to be built.
-- `AuthService` is a temporary stub that stores the user in `localStorage`. Replace it with
-  real login and token handling when the backend API is ready.
-
-## Additional resources
-
-- [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli)
-- [PrimeNG documentation](https://primeng.org)
-- [Tailwind CSS documentation](https://tailwindcss.com/docs)
+- **Path aliases
