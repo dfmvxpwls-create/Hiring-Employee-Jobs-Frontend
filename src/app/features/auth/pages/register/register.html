@@ -1,0 +1,237 @@
+<div class="w-full max-w-[500px] rounded-2xl bg-[#210D0D] border border-[#472020] p-7 sm:p-8 shadow-2xl shadow-black/80">
+  <!-- Card Header -->
+  <div class="mb-5">
+    <h1 class="text-2xl font-bold tracking-tight text-white m-0">Create Applicant Account</h1>
+    <p class="mt-1.5 text-[13px] leading-relaxed text-[#9f8e8d] m-0">
+      Join NTG Clarity Careers to apply for open roles and track your hiring journey.
+    </p>
+  </div>
+
+  <!-- Registration Form -->
+  <form [formGroup]="registerForm" (ngSubmit)="submit()" class="flex flex-col gap-3.5" autocomplete="on">
+    <!-- Full Name and Email Row (Side by Side) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="flex flex-col">
+        <label for="name" class="text-xs font-medium text-white mb-1.5">Full Name</label>
+        <input
+          pInputText
+          id="name"
+          name="name"
+          type="text"
+          formControlName="name"
+          placeholder="e.g. Omar Farouk"
+          autocomplete="name"
+          class="w-full !rounded-lg !border !border-[#472020] !bg-[#160808] !px-3.5 !py-2.5 !text-[13px] !text-white placeholder:!text-[#6a5857] transition-all focus:!border-[#fa7970] focus:!ring-1 focus:!ring-[#fa7970] focus:!outline-none"
+          [class.!border-red-500]="name.invalid && name.touched"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <label for="email" class="text-xs font-medium text-white mb-1.5">Work or Personal Email</label>
+        <input
+          pInputText
+          id="email"
+          name="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          class="w-full !rounded-lg !border !border-[#472020] !bg-[#160808] !px-3.5 !py-2.5 !text-[13px] !text-white placeholder:!text-[#6a5857] transition-all focus:!border-[#fa7970] focus:!ring-1 focus:!ring-[#fa7970] focus:!outline-none"
+          [class.!border-red-500]="email.invalid && email.touched"
+        />
+      </div>
+    </div>
+
+    <!-- Phone Number -->
+    <div class="flex flex-col">
+      <label for="phoneNumber" class="text-xs font-medium text-white mb-1.5">Phone Number</label>
+      <input
+        pInputText
+        id="phoneNumber"
+        name="phoneNumber"
+        type="tel"
+        formControlName="phoneNumber"
+        placeholder="+20 10 0000 0000"
+        autocomplete="tel"
+        class="w-full !rounded-lg !border !border-[#472020] !bg-[#160808] !px-3.5 !py-2.5 !text-[13px] !text-white placeholder:!text-[#6a5857] transition-all focus:!border-[#fa7970] focus:!ring-1 focus:!ring-[#fa7970] focus:!outline-none"
+        [class.!border-red-500]="phoneNumber.invalid && phoneNumber.touched"
+      />
+    </div>
+
+    <!-- Password and Confirm Password Row -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <div class="flex flex-col">
+        <label for="password" class="text-xs font-medium text-white mb-1.5">Password</label>
+        <p-password
+          id="password"
+          formControlName="password"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full !rounded-lg !border !border-[#472020] !bg-[#160808] !pl-3.5 !pr-10 !py-2.5 !text-[13px] !text-white placeholder:!text-[#6a5857] transition-all focus:!border-[#fa7970] focus:!ring-1 focus:!ring-[#fa7970] focus:!outline-none"
+          [class.!border-red-500]="password.invalid && password.touched"
+          placeholder="Enter password"
+          autocomplete="new-password"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <label for="confirmPassword" class="text-xs font-medium text-white mb-1.5">Confirm Password</label>
+        <p-password
+          id="confirmPassword"
+          formControlName="confirmPassword"
+          [feedback]="false"
+          [toggleMask]="true"
+          [fluid]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full !rounded-lg !border !border-[#472020] !bg-[#160808] !pl-3.5 !pr-10 !py-2.5 !text-[13px] !text-white placeholder:!text-[#6a5857] transition-all focus:!border-[#fa7970] focus:!ring-1 focus:!ring-[#fa7970] focus:!outline-none"
+          [class.!border-red-500]="confirmPassword.touched && (confirmPassword.invalid || password.value !== confirmPassword.value)"
+          placeholder="Re-enter your password"
+          autocomplete="new-password"
+        />
+      </div>
+    </div>
+
+    <!-- Password Requirements Checklist -->
+    <div class="rounded-xl border border-[#472020] bg-[#160808] p-3 flex flex-col gap-2">
+      <!-- Rule 1: At least 12 characters -->
+      <div
+        class="flex items-center gap-2.5 text-xs transition-colors duration-200"
+        [class.text-white]="hasMinLength()"
+        [class.text-[#9f8e8d]]="!hasMinLength()"
+      >
+        <svg
+          class="w-4 h-4 shrink-0 transition-colors duration-200"
+          [class.text-[#fa7970]]="hasMinLength()"
+          [class.text-[#5a4847]]="!hasMinLength()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span [class.font-medium]="hasMinLength()">At least 12 characters</span>
+      </div>
+
+      <!-- Rule 2: Contains uppercase letter -->
+      <div
+        class="flex items-center gap-2.5 text-xs transition-colors duration-200"
+        [class.text-white]="hasUppercase()"
+        [class.text-[#9f8e8d]]="!hasUppercase()"
+      >
+        <svg
+          class="w-4 h-4 shrink-0 transition-colors duration-200"
+          [class.text-[#fa7970]]="hasUppercase()"
+          [class.text-[#5a4847]]="!hasUppercase()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span [class.font-medium]="hasUppercase()">Contains uppercase letter</span>
+      </div>
+
+      <!-- Rule 3: Contains lowercase letter -->
+      <div
+        class="flex items-center gap-2.5 text-xs transition-colors duration-200"
+        [class.text-white]="hasLowercase()"
+        [class.text-[#9f8e8d]]="!hasLowercase()"
+      >
+        <svg
+          class="w-4 h-4 shrink-0 transition-colors duration-200"
+          [class.text-[#fa7970]]="hasLowercase()"
+          [class.text-[#5a4847]]="!hasLowercase()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span [class.font-medium]="hasLowercase()">Contains lowercase letter</span>
+      </div>
+
+      <!-- Rule 4: Contains number -->
+      <div
+        class="flex items-center gap-2.5 text-xs transition-colors duration-200"
+        [class.text-white]="hasNumber()"
+        [class.text-[#9f8e8d]]="!hasNumber()"
+      >
+        <svg
+          class="w-4 h-4 shrink-0 transition-colors duration-200"
+          [class.text-[#fa7970]]="hasNumber()"
+          [class.text-[#5a4847]]="!hasNumber()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span [class.font-medium]="hasNumber()">Contains number</span>
+      </div>
+
+      <!-- Rule 5: Contains special character -->
+      <div
+        class="flex items-center gap-2.5 text-xs transition-colors duration-200"
+        [class.text-white]="hasSpecial()"
+        [class.text-[#9f8e8d]]="!hasSpecial()"
+      >
+        <svg
+          class="w-4 h-4 shrink-0 transition-colors duration-200"
+          [class.text-[#fa7970]]="hasSpecial()"
+          [class.text-[#5a4847]]="!hasSpecial()"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+        <span [class.font-medium]="hasSpecial()">Contains special character</span>
+      </div>
+    </div>
+
+    <!-- Submit Action -->
+    <div class="mt-1">
+      <p-button
+        type="submit"
+        label="Create Applicant Account"
+        [loading]="isSubmitting()"
+        [disabled]="isSubmitting()"
+        styleClass="w-full !rounded-lg !border !border-[#fa7970] !bg-[#fa7970] !py-3 !px-4 !text-[13px] !font-semibold !text-[#1a0f0e] shadow transition-all hover:!bg-[#f7685e] hover:!border-[#f7685e] active:!bg-[#e8554b] cursor-pointer flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+        [style]="{ width: '100%' }"
+      />
+    </div>
+
+    <!-- Card Footer -->
+    <div class="mt-1 pt-3.5 border-t border-[#472020] text-center text-xs">
+      <span class="text-[#9f8e8d]">Already have an account?</span>
+      <a
+        routerLink="/auth/login"
+        class="ml-1.5 font-semibold text-[#fa7970] hover:text-[#fb8b83] hover:underline transition-colors"
+      >
+        Sign In
+      </a>
+    </div>
+  </form>
+</div>

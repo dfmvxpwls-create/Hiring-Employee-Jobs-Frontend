@@ -1,0 +1,22 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+}
+
+.topbar a.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.content {
+  padding: 1.5rem;
+}

@@ -1,0 +1,39 @@
+<section class="page">
+  <header class="page-header">
+    <div><p class="eyebrow">CAREER OPPORTUNITIES</p><h1>Find your next opportunity</h1>
+      <p class="muted">Explore open positions and find a role that matches your skills.</p></div>
+  </header>
+
+  <form class="filters" (ngSubmit)="search()">
+    <input name="keyword" [(ngModel)]="keyword" placeholder="Job title or keyword">
+    <input name="location" [(ngModel)]="location" placeholder="Location">
+    <select name="employmentType" [(ngModel)]="employmentType">
+      <option value="">All employment types</option>
+      <option value="FULL_TIME">Full time</option><option value="PART_TIME">Part time</option>
+      <option value="CONTRACT">Contract</option><option value="INTERNSHIP">Internship</option>
+      <option value="FREELANCE">Freelance</option><option value="TEMPORARY">Temporary</option>
+    </select>
+    <button type="submit">Search jobs</button>
+  </form>
+
+  <p *ngIf="loading" class="notice">Loading jobs...</p>
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <div *ngIf="!loading && !error && jobs.length === 0" class="empty">No open jobs found.</div>
+
+  <div class="job-list">
+    <article class="job-card" *ngFor="let job of jobs">
+      <div class="job-info">
+        <h2>{{ job.title }}</h2>
+        <p class="muted">{{ job.location }} · {{ job.employmentType.replace('_', ' ') }}</p>
+        <p class="description">{{ job.description }}</p>
+      </div>
+      <button type="button" class="secondary" (click)="openJob(job)">View details</button>
+    </article>
+  </div>
+
+  <footer class="pagination" *ngIf="totalPages > 1">
+    <button type="button" class="secondary" (click)="previousPage()" [disabled]="page === 0">Previous</button>
+    <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+    <button type="button" class="secondary" (click)="nextPage()" [disabled]="page + 1 >= totalPages">Next</button>
+  </footer>
+</section>

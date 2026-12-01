@@ -1,0 +1,14 @@
+<section class="page">
+  <h1>My applications</h1><p class="muted">Review the jobs you have applied for and track their progress.</p>
+  <p *ngIf="loading">Loading your applications...</p><p class="error" *ngIf="error">{{ error }}</p>
+  <div class="empty" *ngIf="!loading && !error && applications.length === 0">You have not submitted any applications yet.</div>
+  <div class="application-list">
+    <article class="application-card" *ngFor="let app of applications">
+      <div><h2>{{ app.jobTitle }}</h2><p class="muted">Applied {{ app.createdAt | date:'mediumDate' }}</p>
+        <span class="stage">{{ app.currentStage.replace('_',' ') }}</span>
+        <span class="cv" [class.missing]="!app.cvUploaded">{{ app.cvUploaded ? 'CV uploaded' : 'No CV attached' }}</span>
+      </div>
+      <button type="button" (click)="open(app.id)">Track application</button>
+    </article>
+  </div>
+</section>

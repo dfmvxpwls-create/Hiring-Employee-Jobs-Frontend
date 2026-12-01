@@ -1,0 +1,13 @@
+<section class="page">
+  <h1>Apply for this job</h1><p class="muted">Complete the information below to submit your application.</p>
+  <form class="form-card" (ngSubmit)="submit()">
+    <label>Skills and experience<textarea name="skills" rows="5" [(ngModel)]="skills" maxlength="5000" placeholder="Describe your relevant skills"></textarea></label>
+    <label>Referral information<textarea name="referral" rows="3" [(ngModel)]="referral" maxlength="2000" placeholder="How did you hear about this role?"></textarea></label>
+    <label>LinkedIn URL<input name="linkedin" type="url" [(ngModel)]="linkedin" placeholder="https://linkedin.com/in/..."></label>
+    <label>Portfolio URL<input name="portfolio" type="url" [(ngModel)]="portfolio" placeholder="https://..."></label>
+    <label>CV (PDF, DOC, DOCX)<input type="file" accept=".pdf,.doc,.docx" (change)="onFileSelected($event)"></label>
+    <p class="muted" *ngIf="cvFile">Selected: {{ cvFile.name }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+    <button type="submit" [disabled]="loading || !processId">{{ loading ? 'Submitting...' : 'Submit application' }}</button>
+  </form>
+</section>

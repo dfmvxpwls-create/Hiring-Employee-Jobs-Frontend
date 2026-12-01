@@ -1,0 +1,35 @@
+<section class="page">
+  <p *ngIf="loading">Loading application...</p><p class="error" *ngIf="error">{{ error }}</p>
+  <ng-container *ngIf="application as app">
+    <header><p class="eyebrow">APPLICATION TRACKING</p><h1>{{ app.jobTitle }}</h1>
+      <span class="stage">{{ app.currentStage.replace('_',' ') }}</span>
+      <p class="muted">{{ app.location }} · Submitted {{ app.createdAt | date:'medium' }}</p>
+    </header>
+    <article class="panel"><h2>Application details</h2><p>{{ app.jobDescription }}</p>
+      <p><strong>Employment type:</strong> {{ app.employmentType.replace('_',' ') }}</p>
+      <p><strong>Skills:</strong> {{ app.skills || 'Not provided' }}</p>
+      <p><strong>Referral:</strong> {{ app.referral || 'Not provided' }}</p>
+      <button type="button" *ngIf="app.cvDownloadUrl" (click)="downloadCv()">Download CV</button>
+    </article>
+    <article class="panel"><h2>Progress history</h2>
+      <p *ngIf="app.history.length === 0" class="muted">No status history available.</p>
+      <div class="history-row" *ngFor="let item of app.history">
+        <span class="dot"></span><div><strong>{{ item.newStage.replace('_',' ') }}</strong>
+          <p class="muted">{{ item.changedAt | date:'medium' }}</p></div>
+      </div>
+    </article>
+    <article class="panel" *ngIf="app.assessments.length"><h2>Assessments</h2>
+      <div class="sub-row" *ngFor="let item of app.assessments">
+        <strong>{{ item.typeName }}</strong><span>{{ item.status || 'Pending' }}</span>
+        <p>{{ item.instructions }}</p><small *ngIf="item.scheduledAt">Scheduled: {{ item.scheduledAt | date:'medium' }}</small>
+      </div>
+    </article>
+    <article class="panel" *ngIf="app.interviews.length"><h2>Interviews</h2>
+      <div class="sub-row" *ngFor="let item of app.interviews">
+        <strong>{{ item.interviewerName || 'Interviewer' }}</strong><span>{{ item.status }}</span>
+        <p *ngIf="item.scheduledAt">Scheduled: {{ item.scheduledAt | date:'medium' }}</p>
+        <p *ngIf="item.feedback">{{ item.feedback }}</p>
+      </div>
+    </article>
+  </ng-container>
+</section>

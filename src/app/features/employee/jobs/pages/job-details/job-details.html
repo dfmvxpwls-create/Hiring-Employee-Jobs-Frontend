@@ -1,0 +1,12 @@
+
+<section class="page">
+  <button class="back" type="button" (click)="back()">← Back to jobs</button>
+  <p *ngIf="loading">Loading job details...</p><p class="error" *ngIf="error">{{ error }}</p>
+  <article class="detail-card" *ngIf="job">
+    <p class="eyebrow">OPEN POSITION</p><h1>{{ job.title }}</h1>
+    <p class="muted">{{ job.location }} · {{ job.employmentType.replace('_',' ') }}</p>
+    <h2>Job description</h2><p class="body-text">{{ job.description }}</p>
+    <h2>Requirements</h2><p class="body-text">{{ job.requirements || 'No requirements were provided.' }}</p>
+    <button type="button" (click)="apply()">Apply for this job</button>
+  </article>
+</section>
